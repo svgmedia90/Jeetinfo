@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Match Details</title>
+
+<style>
+body {
+  background:#020617;
+  color:white;
+  font-family:Arial;
+  padding:20px;
+}
+
+.card {
+  background:#1e293b;
+  padding:15px;
+  border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>🏏 Match Details</h2>
+
+<div class="card" id="matchData"></div>
+
+<script>
+
+let params = new URLSearchParams(window.location.search);
+let id = params.get("id");
+
+// Fake DB
+let data = {
+  1:{
+    teams:"MI vs RR",
+    score:"145/5 (16.2)",
+    batsman:"Rohit 45(30)",
+    bowler:"Chahal 2/20"
+  },
+  2:{
+    teams:"GT vs DC",
+    score:"Not Started",
+    batsman:"-",
+    bowler:"-"
+  }
+};
+
+let m = data[id];
+
+document.getElementById("matchData").innerHTML = `
+  <h3>${m.teams}</h3>
+  <p>Score: ${m.score}</p>
+  <p>Batsman: ${m.batsman}</p>
+  <p>Bowler: ${m.bowler}</p>
+`;
+
+</script>
+
+</body>
+</html>
