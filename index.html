@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jetinfo Ultra</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#020617;
+  color:white;
+}
+
+header {
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#020617;
+  border-bottom:1px solid #1e293b;
+}
+
+.logo {
+  font-size:22px;
+  color:#22c55e;
+  font-weight:bold;
+}
+
+.tabs {
+  display:flex;
+  gap:10px;
+}
+
+.tab {
+  cursor:pointer;
+  padding:8px 12px;
+  background:#1e293b;
+  border-radius:8px;
+}
+
+.active {
+  background:#22c55e;
+}
+
+.container {
+  padding:15px;
+}
+
+.card {
+  background:#1e293b;
+  padding:15px;
+  border-radius:12px;
+  margin-bottom:12px;
+  cursor:pointer;
+}
+
+.match {
+  display:flex;
+  justify-content:space-between;
+}
+
+.team {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.team img {
+  width:30px;
+}
+
+.score {
+  color:#facc15;
+}
+
+.live {
+  color:red;
+  font-size:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚡ Jetinfo ULTRA</div>
+  <div>IPL 2026</div>
+</header>
+
+<div class="container" id="matches"></div>
+
+<script>
+
+// 🔥 LIVE DATA (API replaceable)
+let matches = [
+  {
+    id:1,
+    team1:"MI",
+    team2:"RR",
+    logo1:"https://upload.wikimedia.org/wikipedia/en/c/cd/Mumbai_Indians_Logo.svg",
+    logo2:"https://upload.wikimedia.org/wikipedia/en/6/60/Rajasthan_Royals_Logo.svg",
+    score:"145/5 (16.2)",
+    status:"LIVE"
+  },
+  {
+    id:2,
+    team1:"GT",
+    team2:"DC",
+    logo1:"https://upload.wikimedia.org/wikipedia/en/0/09/Gujarat_Titans_Logo.svg",
+    logo2:"https://upload.wikimedia.org/wikipedia/en/0/09/Delhi_Capitals_Logo.svg",
+    score:"Starts 7:30 PM",
+    status:"UPCOMING"
+  }
+];
+
+// 🎯 Render Matches
+function render(){
+  let html = "";
+  matches.forEach(m => {
+    html += `
+    <div class="card" onclick="openMatch(${m.id})">
+      <div class="match">
+        <div class="team">
+          <img src="${m.logo1}">${m.team1}
+        </div>
+
+        <div>vs</div>
+
+        <div class="team">
+          <img src="${m.logo2}">${m.team2}
+        </div>
+
+        <div>
+          <div class="score">${m.score}</div>
+          <div class="live">${m.status}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+
+  document.getElementById("matches").innerHTML = html;
+}
+
+render();
+
+// 🔄 AUTO REFRESH (Live feel)
+setInterval(() => {
+  // future: API call
+  console.log("Refreshing...");
+}, 5000);
+
+// 🔗 Open Match Page
+function openMatch(id){
+  window.location = "match.html?id=" + id;
+}
+
+</script>
+
+</body>
+</html>
